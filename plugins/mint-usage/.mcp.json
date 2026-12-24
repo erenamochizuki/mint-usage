@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "mint-usage": {
+      "command": "python.exe",
+      "cwd": ".",
+      "args": ["-I", "-B", "-X", "utf8", "server.py"]
+    }
+  }
+}

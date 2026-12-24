@@ -1,0 +1,17 @@
+{
+  "name": "mint-usage",
+  "version": "1.2.1",
+  "description": "在聊天旁查看本次对话用量、今日汇总和 CC Switch 费用估算。",
+  "mcpServers": "./.mcp.json",
+  "interface": {
+    "displayName": "薄荷用量",
+    "shortDescription": "圣诞版 · 摸摸龙娘，在用量卡上滚雪球、堆雪人",
+    "longDescription": "查看本次对话、今日 Token 和 CC Switch 费用估算。用量只读，摸头计数单独保存在本机。",
+    "developerName": "本地工具",
+    "category": "Productivity",
+    "capabilities": [
+      "Interactive"
+    ],
+    "brandColor": "#147B61"
+  }
+}

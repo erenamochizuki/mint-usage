@@ -1,0 +1,6 @@
+{
+  "name": "mint-local",
+  "interface": { "displayName": "薄荷 · 本地面板" },
+  "plugins": [{"name":"mint-usage", "source":{"source":"local","path":"./plugins/mint-usage"},
+    "policy":{"installation":"AVAILABLE","authentication":"ON_INSTALL"},"category":"Productivity"}]
+}
