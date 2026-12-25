@@ -1,4 +1,4 @@
-"""JSON-RPC over stdio. Local MCP App, no network or model tools."""
+"""JSON-RPC over stdio. Local MCP App with opt-in CLI sampling."""
 import json
 import os
 import sqlite3
@@ -9,11 +9,12 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0,str(HERE))
-from usage import snapshot
+from usage import snapshot, THREAD
+import fingerprint as fp
 
-URI = 'ui://mint-usage/panel-v121.html'
+URI = 'ui://mint-usage/panel-v130.html'
 MIME = 'text/html;profile=mcp-app'
-VERSION = '1.2.1'
+VERSION = '1.3.0'
 APP = {'name':'mint-usage','title':'薄荷用量','version':VERSION}
 SCHEMA = {'type':'object','properties':{},'additionalProperties':False}
 READ = {'readOnlyHint':True,'destructiveHint':False,'idempotentHint':True,'openWorldHint':False}
@@ -29,6 +30,19 @@ TOOLS = [
      'annotations':dict(READ,readOnlyHint=False,idempotentHint=False),
      '_meta':{'ui':{'visibility':['app']}}}
 ]
+def app_tool(name, title, description, props, required, read=False, external=False):
+    TOOLS.append({'name':name,'title':title,'description':description,
+        'inputSchema':dict(SCHEMA,properties=props,required=required),
+        'annotations':dict(READ,readOnlyHint=read,idempotentHint=read,openWorldHint=external),
+        '_meta':{'ui':{'visibility':['app']}}})
+
+app_tool('mint_probe','确认抽测模型','通过本机 Codex CLI 发起三次独立数字采样，消耗服务商用量。只在手动确认后使用。',
+    {'confirm':{'type':'string','enum':[fp.COST]},'model':{'type':'string','maxLength':96},
+     'effort':{'type':'string','maxLength':24}},['confirm','model','effort'],external=True)
+app_tool('mint_probe_status','抽测进度','只读查询本面板的独立抽测进度和最近结果。',{},[],read=True)
+app_tool('mint_probe_stop','停止抽测','停止本对话正在进行的指纹抽测。',{},[])
+app_tool('mint_compare','本地指纹比对','只对手动粘贴的三组数字评分，不向模型发起请求。',
+    {'samples':{'type':'array','items':{'type':'string','maxLength':12000},'minItems':3,'maxItems':3}},['samples'])
 RESOURCE = {'uri':URI,'name':'mint-panel','title':'薄荷用量','mimeType':MIME}
 
 
@@ -75,7 +89,7 @@ def handle(method,params):
     if method=='resources/templates/list':return {'resourceTemplates':[]}
     if method=='prompts/list':return {'prompts':[]}
     if method=='resources/read':
-        if params.get('uri') not in (URI,'ui://mint-usage/panel-v120.html','ui://mint-usage/panel-v112.html','ui://mint-usage/panel-v111.html','ui://mint-usage/panel-v11.html'): raise ValueError('resource')
+        if params.get('uri') not in (URI,'ui://mint-usage/panel-v121.html','ui://mint-usage/panel-v120.html','ui://mint-usage/panel-v112.html','ui://mint-usage/panel-v111.html','ui://mint-usage/panel-v11.html'): raise ValueError('resource')
         meta={'ui':{'prefersBorder':False,'csp':{'connectDomains':[],'resourceDomains':[]}}}
         return {'contents':[{'uri':params['uri'],'mimeType':MIME,'text':(HERE/'panel.html').read_text(encoding='utf-8-sig'),'_meta':meta}]}
     if method=='tools/call':
@@ -85,13 +99,32 @@ def handle(method,params):
             if not isinstance(args,dict) or set(args)!={'action'} or args['action'] not in ('get','pat'):
                 raise ValueError('arguments')
             return {'content':[], '_meta':{'pats':pat_counts(args['action'])}}
-        if (name not in ('mint_panel','mint_refresh') or not isinstance(args,dict) or
-            (args and name=='mint_panel') or set(args)-{'context'} or type(args.get('context',False)) is not bool):
-            raise ValueError('arguments')
         sid=(params.get('_meta') or {}).get('threadId')
         home=Path(os.environ.get('CODEX_HOME') or Path.home()/'.codex')
         database=Path.home()/'.cc-switch'/'cc-switch.db'
+        probe_keys={'mint_probe':{'model','effort','confirm'},'mint_compare':{'samples'},
+                    'mint_probe_stop':set(),'mint_probe_status':set()}
+        if name in probe_keys:
+            if not isinstance(args,dict) or set(args)!=probe_keys[name]:
+                raise ValueError('arguments')
+            try:
+                if not isinstance(sid,str) or not THREAD.fullmatch(sid):
+                    raise fp.ProbeError('请从当前聊天的侧面板重新打开薄荷用量。')
+                sid=sid.lower()
+                if name in ('mint_probe_status','mint_probe_stop'):
+                    job=fp.status(sid,stop=name=='mint_probe_stop')
+                else:
+                    job=fp.start(sid,home,database,args,manual=name=='mint_compare')
+                payload={'job':job}
+            except fp.ProbeError as exc:
+                payload={'error':str(exc)}
+            return {'content':[], '_meta':{'fingerprint':payload}}
+        if (name not in ('mint_panel','mint_refresh') or not isinstance(args,dict) or
+            (args and name=='mint_panel') or set(args)-{'context'} or type(args.get('context',False)) is not bool):
+            raise ValueError('arguments')
         data=snapshot(sid,home,database,context=args.get('context',False))
+        if data.get('status')=='ok':
+            data['route']=fp.inspect(sid.lower(),home,database)
         # Never put personal metering in the model-facing text.
         return {'content':[{'type':'text','text':'薄荷用量面板已打开。'}], '_meta':{'usage':data}}
     raise LookupError(method)
@@ -116,4 +149,6 @@ def serve():
         sys.stdout.buffer.flush()
 
 
-if __name__=='__main__': serve()
+if __name__=='__main__':
+    try:serve()
+    finally:fp.cleanup()

@@ -123,6 +123,71 @@ nav{margin-bottom:max(34px,var(--snow-room-0,0px))}
  nav,.demo header{transition:margin-bottom .23s ease-out}
  #view>.card{transition:margin-top .23s ease-out}
 }
+#check[hidden],#check [hidden]{display:none!important}
+#check{--fp:#167962;--fpSoft:#e6f5ef;--fpLine:#cde5dd;--caution:#a45a17;--amber:#fff1dc;--cool:#496aaa;--coolBg:#edf2fd;--dim:#637b7c;--neutral:#eef2f3;--on:var(--dim);--wash:var(--neutral);position:relative;isolation:isolate;overflow:hidden;border-radius:15px;background:var(--card);border:1px solid var(--line);margin-top:11px;box-shadow:var(--shadow);font-size:12px;color:var(--ink)}
+:root[data-theme=dark] #check{--fp:#8cdebb;--fpSoft:#1c4036;--fpLine:#385448;--caution:#ffca85;--amber:#493524;--cool:#aecbff;--coolBg:#27364e;--dim:#b6c6c7;--neutral:#313d40}
+#check[data-tone=ok]{--on:var(--fp);--wash:var(--fpSoft)}
+#check[data-tone=warn]{--on:var(--caution);--wash:var(--amber)}
+#check[data-tone=progress]{--on:var(--cool);--wash:var(--coolBg)}
+#checkOpen{width:100%;display:grid;grid-template-columns:38px minmax(0,1fr) 16px;align-items:center;text-align:left;gap:7px 10px;padding:12px 13px 11px;background:linear-gradient(116deg,color-mix(in srgb,var(--wash) 55%,transparent),transparent 69%)}
+#checkOpen:focus-visible{outline-offset:-3px}
+#checkIcon{width:38px;height:40px;color:var(--on);border-radius:12px;display:grid;place-items:center;background:var(--wash)}
+#check .turn{color:var(--sub);transition:transform .16s ease}
+#checkOpen[aria-expanded=true] .turn{transform:rotate(180deg)}
+.checkTitle{display:flex;align-items:center;gap:7px;font-weight:650;font-size:14px;flex-wrap:wrap}
+#checkBadge{display:inline-flex;align-items:center;gap:4px;background:var(--wash);color:var(--on);padding:2px 7px;border-radius:7px;font-size:11px;white-space:nowrap}
+#checkBadge:before{content:"";display:block;width:5px;height:5px;border-radius:50%;background:currentColor}
+#checkModel{display:block;color:var(--sub);font-size:11.5px;margin-top:2px;overflow-wrap:anywhere}
+#quickInfo{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:6px;font-size:11px;color:var(--sub)}
+#quickInfo b{color:var(--on);font-weight:600}
+#quickInfo em{font-style:normal;text-align:right}
+.fpBlock{padding:12px 14px;border-top:1px solid var(--line)}
+.fpHead{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:11px;color:var(--sub);flex-wrap:wrap}
+.fpHead b{font-size:13px;color:var(--ink)}
+#recentBars{display:flex;gap:4px;margin:10px 0 3px}
+#recentBars i{height:9px;flex:1;border-radius:3px;background:var(--seg);border:1px solid var(--line)}
+#recentBars .yes{background:var(--chart1);border-color:transparent}
+#recentBars .no{background:#e69951;border-color:transparent}
+#recentBars .maybe{background:repeating-linear-gradient(-45deg,var(--seg),var(--seg) 3px,var(--sub) 3px,var(--sub) 4px)}
+.fpHint{font-size:10px}
+#check details{font-size:11.5px}
+#check summary{color:var(--fp);padding:8px 0 0;line-height:1.5;justify-content:flex-start;gap:5px;font-size:11.5px}
+#check summary:after{font-size:12px;color:inherit}
+#recNote,#fpNote,#fpHelp p,#check .inset p{color:var(--sub);font-size:11.5px;line-height:1.65;margin-top:6px}
+#recList{max-height:190px;overflow:auto}
+#recList>div{display:grid;grid-template-columns:55px minmax(0,1fr) auto;align-items:center;gap:6px;border-top:1px solid var(--line);padding:6px 0;font-size:11px}
+#recList time,#recList em{color:var(--sub);font-style:normal}
+#recList em.changed{color:var(--caution)}
+#check .fpButtons{display:flex;gap:7px;margin-top:11px}
+#check .fpButtons button,#check #stopProbe{border-radius:9px;min-height:34px;padding:6px 9px;color:var(--accent);background:var(--tint);font-weight:600;flex:1;font-size:12px}
+#check .fpButtons .mainAction{background:#15745f;color:white;flex:1.3}
+#check .fpButtons button:hover:not(:disabled){filter:brightness(1.09)}
+#check button:disabled{cursor:default;opacity:.52}
+#fpCost{font-size:10.5px;line-height:1.6;color:var(--sub);margin-top:6px}
+#check .inset,#fpIssue,.fpStage{background:var(--bg);padding:10px 11px;border-radius:11px;margin-top:10px;border:1px solid var(--line)}
+#fpIssue{color:var(--caution);background:var(--amber);border:none}
+#fpTarget{margin-top:5px;color:var(--accent);font-weight:600}
+#pasteBox textarea{background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:8px;resize:vertical;font:inherit;line-height:1.4;width:100%;display:block;margin-top:7px;padding:7px;max-height:110px}
+#pasteBox textarea:focus{outline:1px solid var(--accent)}
+#pasteBox .prompt{user-select:all}
+#fpResults .resultTitle{font-weight:650;font-size:13px;color:var(--on)}
+#fpResults .resultCaption{font-size:11px;color:var(--sub);line-height:1.6;margin-top:3px}
+#fpResults .slots{display:flex;gap:5px;margin:10px 0 7px}
+#fpResults .slots i{flex:1;height:5px;border-radius:4px;background:var(--line)}
+#fpResults .slots .complete{background:var(--chart1)}
+#fpResults .slots .sampling{background:var(--cool)}
+#check #stopProbe{margin-top:7px;min-height:30px}
+#fpResults .rank{margin:9px 0;font-size:11.5px}
+#fpResults .rank .fpHead{font-size:11.5px;color:var(--ink);flex-wrap:nowrap}
+#fpResults .rank b{font-size:11.5px;white-space:nowrap}
+#fpResults .rank strong{color:var(--fp);font-size:10px}
+#fpResults .meter{height:6px;margin:4px 0 0}
+#fpResults .meter i{background:#93b6c3;border-radius:5px}
+#fpResults .mine i{background:var(--chart1)}
+#check .inset b{font-weight:650}
+#check .fpRule{font-size:10.5px;color:var(--sub);margin-top:9px}
+@container(max-width:270px){#checkOpen{grid-template-columns:29px minmax(0,1fr) 14px;gap:6px;padding:11px 10px}.checkTitle{font-size:13px;gap:4px}#checkIcon{width:29px;height:34px}#checkIcon svg{width:22px}#checkBadge{font-size:10px}#quickInfo{font-size:10.5px}.fpBlock{padding:11px}#checkModel{font-size:11px}}
+@media(prefers-reduced-motion:reduce){#check .turn{transition:none}}
 </style><!-- Touch audio from Antigravity Observer 1.4.0 (boing_press, boing_release, combo_chime).
 MIT License
 
@@ -197,6 +262,58 @@ SOFTWARE.
  <button id="fresh">重新铺雪</button><button id="got">知道啦</button>
 </div>
 
+<section id="check" hidden>
+ <button id="checkOpen" aria-expanded="false" aria-controls="checkBody" type="button">
+  <span id="checkIcon"><svg aria-hidden="true" width="26" height="26" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round">
+    <path d="M4 11C5 5 10 2 15 2c4.6 0 8 2.3 10 6M3 17c0-1.3 0-2 .15-3.2M6.8 21c2-4.5-.4-8.6 2-12a7 7 0 0 1 12.2 3.5c.3 5.3 1.2 7.6 2.6 9M24.5 11c.4 2 .35 4.2 1.1 5.5M10.3 24C13 19 10 13 12.5 11a3.4 3.4 0 0 1 5.4 2.5c.1 4.8.65 8.2 2.5 11M14.5 14c.1 4.7 0 8.3 1.6 12"/>
+   </svg></span>
+  <span class="checkText"><span class="checkTitle">模型体检 <b id="checkBadge">待核对</b></span><span id="checkModel"></span></span>
+  <svg class="turn" width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 6 5 5 5-5"/></svg>
+  <span id="quickInfo"></span>
+ </button>
+ <div id="checkBody" hidden>
+  <div class="fpBlock">
+   <div class="fpHead"><b>请求记录</b><span id="recCount"></span></div>
+   <div id="recentBars" aria-hidden="true"></div>
+   <div class="fpHead fpHint"><span>较早</span><span>最近</span></div>
+   <div id="recNote"></div>
+   <details id="recDetails"><summary>逐笔对照</summary><div id="recList"></div></details>
+  </div>
+  <div class="fpBlock">
+   <div class="fpHead"><b>数字指纹</b><span>Dubias · <span id="bankSize"></span> 个候选</span></div>
+   <div id="fpNote">抽测三组数字，判断当前线路的回答更像哪个模型。无法验证某条回复的实际推理档位。</div>
+   <div id="fpResults" role="status"></div>
+   <div id="fpIssue" role="alert" hidden></div>
+   <div id="actions" class="fpButtons">
+    <button id="askProbe" class="mainAction">指纹抽测</button>
+    <button id="offline">粘贴比对</button>
+   </div>
+   <div id="fpCost">抽测会消耗额度 · 粘贴比对仅在本机评分</div>
+   <div id="consent" class="inset" hidden>
+    <b>确认使用额度抽测？</b>
+    <div id="fpTarget"></div>
+    <p>会通过本机 Codex CLI 依次发起 3 次独立采样，服务商可能收费。停止后已发出的请求仍可能计费。</p>
+    <p>只提交独立的选数题，不附带本次对话。使用 CLI 默认线路，客户端可能转换档位，实际路由也可能变化。</p>
+    <div class="fpButtons"><button id="startProbe" class="mainAction">确认抽测 3 组</button><button id="backProbe">取消</button></div>
+   </div>
+   <div id="pasteBox" class="inset" hidden>
+    <b>已有三份独立回答？</b>
+    <p>把三次单独生成的数字分开粘贴。只在本机评分，粘贴内容不会发给模型。</p>
+    <details><summary>查看示例题目</summary><p class="prompt">凭第一反应逐个写出 300 个 1 至 355 之间的整数。可以重复，不能用工具、代码或固定规律。只输出逗号分隔的整数。</p></details>
+    <textarea rows="2" maxlength="12000" spellcheck="false" aria-label="第 1 组数字" placeholder="第 1 组 · 约 300 个整数"></textarea>
+    <textarea rows="2" maxlength="12000" spellcheck="false" aria-label="第 2 组数字" placeholder="第 2 组 · 约 300 个整数"></textarea>
+    <textarea rows="2" maxlength="12000" spellcheck="false" aria-label="第 3 组数字" placeholder="第 3 组 · 约 300 个整数"></textarea>
+    <div class="fpButtons"><button id="scoreButton" class="mainAction">本地评分</button><button id="backPaste">返回</button></div>
+   </div>
+   <details id="fpHelp"><summary>能判断“降智”吗？</summary>
+    <p>模型名不同可能来自别名、快照或改路。CC Switch 的记录名也可能直接沿用请求名。上方档位是对话设置。</p>
+    <p>Dubias 比较整数的分布、末位和顺序。三组有效且第一名超过 95%，或领先第二名至少 50 个百分点，才提示相符或偏离。其余显示证据不足。</p>
+    <p>概率只在库内分配，不能证明真实身份、算力或回答质量。遇到偏离时，先固定型号、档位与线路，再独立复测。</p>
+    <p id="bankDate"></p>
+   </details>
+  </div>
+ </div>
+</section>
 <div role="status" id="notice"></div><main id="view"><div class="card empty">正在连接当前对话…</div></main>
 <footer><span id="stamp">等待客户端</span><button id="auto" title="切换自动刷新">每 30 秒刷新</button></footer>
 </div><canvas class="snowLayer" id="snowfall" aria-hidden="true"></canvas><div id="zones"></div><script>
@@ -846,9 +963,159 @@ const winter=(()=>{
  return {onPat,fresh,sync,response,dispose(){cancelAnimationFrame(frame);clearTimeout(hitTimeout);clearTimeout(replyTimer);resize.disconnect();reduced.removeEventListener('change',fresh)}}
 })();
 
+const check=(()=>{
+ let meta=null,job=null,screen='base',timer=0,waiting=0,deadline=0,question=null,disconnected=false;
+ const pane=$('check'),forms=Array.from($('pasteBox').querySelectorAll('textarea'));
+ const live=()=>['checking','running','scoring','stopping'].includes(job?.state);
+ const timeLabel=at=>date(at,true).slice(0,-3);
+ const effort=v=>v||'档位未知';
+ function badge(title,tone){$('checkBadge').textContent=title;pane.dataset.tone=tone}
+ function issue(text){$('fpIssue').hidden=!text;$('fpIssue').textContent=text||''}
+ function open(value){
+  $('checkBody').hidden=!value;$('checkOpen').setAttribute('aria-expanded',String(value));
+  if(!value&&screen==='confirm'){screen='base';question=null;render()}
+  winter.fresh()
+ }
+ function busyLabel(v){
+  if(v.state==='stopping')return '正在停止';
+  if(v.state==='scoring'||v.mode==='paste')return '本地评分中';
+  if(v.state==='running')return '正在采样 '+v.step+' / 3';
+  return '检查评分组件'
+ }
+ function ranks(r){
+  if(!r.ranks?.length)return '';
+  const rows=r.ranks.map(k=>{
+   const n=Math.max(0,Math.min(100,k.p*100)),label=n>99.95?'&gt;99.9%':n<.05?'&lt;0.1%':n.toFixed(1)+'%';
+   return '<div class="rank"><div class="fpHead"><span>'+k.rank+'. '+esc(k.label)+(k.target?' <strong>目标</strong>':'')+'</span><b>'+label+'</b></div><div class="meter '+(k.target?'mine':'')+'"><i style="width:'+n+'%"></i></div></div>'
+  }).join('');
+  return '<div class="fpRule">库内置信度 · 前两名相差 '+(r.lead*100).toFixed(1)+' 个百分点</div>'+rows+
+    '<div class="resultCaption">仅代表参考库内的相对可能性。</div>'
+ }
+ function render(){
+  pane.hidden=!meta||tab!==0;
+  if(!meta)return;
+  const {model,effort:level,status,rows,compared,different,blocked}=meta;
+  const stale=job&&(job.model!==model||(job.mode==='cli'&&job.effort!==level));
+  const v=job?.result;
+  let summary='未抽测',simple='暂无可比记录';
+  if(status==='same')simple=compared+' 笔名称一致';
+  if(status==='different')simple=different+' 笔名称不同';
+  const tone=status==='different'?'warn':status==='same'?'ok':'muted';
+  badge(status==='same'?'标识一致':status==='different'?'标识有变':'待核对',tone);
+  $('checkModel').textContent=(model||'型号未记录')+' · '+effort(level);
+  const source=job?.mode==='paste'?'粘贴样本':'CLI 独立抽测';
+  let result='',caption='';
+  if(job){
+   caption='<div class="resultCaption">'+source+' · '+esc(job.model||'未知型号')+(job.effort?' · '+esc(job.effort):'')+'<br>北京 '+timeLabel(job.finished||job.started)+(stale?' · 与当前设置不同':'')+'</div>';
+   if(live()){
+    const title=busyLabel(job);
+    badge('检测中','progress');summary=title;
+    const slots=Array.from({length:3},(_,i)=>'<i class="'+(i<job.done?'complete':job.step===i+1?'sampling':'')+'"></i>').join('');
+    result='<b class="resultTitle">'+title+'</b>'+caption+
+     (job.mode==='cli'?'<div class="slots">'+slots+'</div><div class="resultCaption">已完成 '+job.done+' 组，请保持面板打开。</div><button id="stopProbe">停止抽测</button>':'')
+   }else if(v){
+    const ok=v.verdict==='match',diff=v.verdict==='mismatch';
+    const title=ok?'指纹相符':diff?'指纹偏离':'证据不足';
+    summary=stale?'旧设置 · '+title:job.mode==='paste'?'粘贴 · '+title:timeLabel(job.finished)+' 抽测';
+    if(!stale&&job.mode==='cli')badge(title,diff?'warn':ok?'ok':'muted');
+    result='<b class="resultTitle" style="color:var(--'+(diff?'caution':ok?'fp':'dim')+')">'+title+'</b>'+caption+
+      '<div class="resultCaption">'+esc(v.note)+'</div>'+ranks(v)+
+      '<div class="fpRule">有效 '+v.used+' / 3 组'+(v.counts?.length?' · 数量 '+v.counts.map(n=>Number(n)).join(' / '):'')+'</div>'
+   }else{
+    summary=job.state==='cancelled'?'已停止':'检测未完成';
+    result='<b>'+summary+'</b><div class="resultCaption">'+esc(job.message||'请重新打开面板后再试。')+'</div>'
+   }
+  }
+  $('quickInfo').innerHTML='<span'+(different?' style="color:var(--caution);font-weight:600"':'')+'>'+esc(simple)+'</span><em>'+esc(job?summary:'数字指纹 · 未抽测')+'</em>';
+  $('recCount').textContent=compared+' / '+rows.length+' 笔可比';
+  $('recentBars').innerHTML=Array.from({length:12},(_,i)=>{
+   const r=rows[11-i];if(!r)return '<i></i>';
+   return '<i class="'+(r.match===null?'maybe':r.match?'yes':'no')+'" title="'+esc(date(r.at,true)+' '+(r.asked||'—')+' → '+(r.recorded||'—'))+'"></i>'
+  }).join('');
+  $('recNote').textContent=meta.reason+' 档位是本次对话的设置。';
+  $('recDetails').hidden=!rows.length;
+  $('recList').innerHTML='<p class="fpRule">北京时间 · 请求名 → 记录名</p>'+rows.map(r=>'<div><time>'+esc(date(r.at))+'</time><span>'+esc(r.asked||'—')+' → '+esc(r.recorded||'—')+'</span><em class="'+(r.match===false?'changed':'')+'">'+(r.match===null?'缺失':r.match?'相同':'不同')+'</em></div>').join('');
+  $('bankSize').textContent=meta.bankSize;
+  $('bankDate').textContent='参考库更新于 '+meta.bankDate+'。评分需要 Node.js 22+。';
+  $('fpResults').innerHTML=result?'<div class="fpStage">'+result+'</div>':'';
+  const stop=$('stopProbe');
+  if(stop){stop.onclick=()=>call('mint_probe_stop',{});stop.disabled=!!waiting||job.state==='stopping'}
+  $('actions').hidden=live()||screen!=='base';
+  $('fpCost').hidden=$('actions').hidden;
+  $('fpCost').textContent=blocked||'抽测会消耗额度 · 粘贴比对仅在本机评分';
+  $('askProbe').textContent=v?'再次抽测':'指纹抽测';
+  $('askProbe').disabled=!!blocked||!!waiting||disconnected;
+  $('offline').disabled=!meta.canScore||!!waiting||disconnected;
+  $('pasteBox').hidden=screen!=='paste'||live();
+  $('consent').hidden=screen!=='confirm'||live();
+  for(const id of ['startProbe','scoreButton','backPaste','backProbe'])$(id).disabled=!!waiting;
+  winter.fresh()
+ }
+ function schedule(delay=1250){
+  clearTimeout(timer);
+  if(!dead&&live()&&!document.hidden&&!waiting)timer=setTimeout(()=>call('mint_probe_status',{}),delay)
+ }
+ function call(name,args){
+  if(waiting||!connected||dead||!meta)return;
+  waiting=++lastId;clearTimeout(timer);issue('');
+  send({id:waiting,method:'tools/call',params:{name,arguments:args}});
+  clearTimeout(deadline);deadline=setTimeout(()=>{
+   waiting=0;disconnected=true;issue('尚未收到确认。请刷新用量核对检测进度，不要重复发起。');render()
+  },12000);render()
+ }
+ function response(m){
+  if(m.method||!waiting||m.id!==waiting)return false;
+  clearTimeout(deadline);waiting=0;
+  const payload=m.result?._meta?.fingerprint;
+  if(!payload||m.error||m.result?.isError){
+   issue('未收到检测结果。请刷新确认，或关闭并重新打开薄荷用量。');screen='base';disconnected=true;
+  }else if(payload.error){
+   issue(payload.error);if(screen!=='paste')screen='base'
+  }else{
+   job=payload.job||null;disconnected=false;question=null;screen='base';
+   if(job?.mode==='paste')for(const f of forms)f.value='';
+  }
+  render();schedule();return true
+ }
+ function update(next){
+  if(!next){pane.hidden=true;meta=null;question=null;job=null;screen='base';clearTimeout(timer);return}
+  if(question&&(question.model!==next.model||question.effort!==next.effort)){
+   question=null;screen='base';issue('对话设置已变，请重新确认。')
+  }
+  meta=next;
+  if(!waiting&&(!job||disconnected||next.job?.started>=job.started)){
+   if(disconnected)issue('');disconnected=false;
+   if(!job||!next.job||next.job.started!==job.started||live()||!['checking','running','scoring','stopping'].includes(next.job.state))job=next.job||null;
+  }
+  render();schedule()
+ }
+ $('checkOpen').onclick=()=>open($('checkBody').hidden);
+ $('askProbe').onclick=()=>{
+  if(!meta||meta.blocked||live()||waiting)return;
+  screen='confirm';issue('');
+  question={model:meta.model,effort:meta.effort};
+  $('fpTarget').textContent=question.model+' · 设置 '+question.effort;
+  render();$('consent').scrollIntoView({block:'nearest'})
+ };
+ $('backProbe').onclick=()=>{question=null;screen='base';render()};
+ $('startProbe').onclick=()=>{
+  if(!question||screen!=='confirm'||live()||!meta||meta.blocked||waiting)return;
+  call('mint_probe',{...question,confirm:'3-independent-samples'})
+ };
+ $('offline').onclick=()=>{issue('');screen='paste';render();$('pasteBox').scrollIntoView({block:'nearest'})};
+ $('backPaste').onclick=()=>{issue('');forms.forEach(f=>f.value='');screen='base';render()};
+ $('scoreButton').onclick=()=>{
+  const samples=forms.map(f=>f.value.trim().replace(/^```(?:json|text|csv)?\s*|\s*```$/gi,'').trim());
+  if(samples.some(s=>!s||!/^[\d\s,;，；、\[\]]+$/.test(s))){issue('请分三组粘贴纯数字，去掉文字和代码块。');return}
+  call('mint_compare',{samples})
+ };
+ document.addEventListener('visibilitychange',()=>schedule(100));
+ return {response,update,dispose(){clearTimeout(timer);clearTimeout(deadline)}}
+})();
+
 function draw(){
  $('readout').innerHTML='<div class="minor">圣诞快乐</div><div class="major">平安喜乐</div>';
- renderStats();winter.fresh()
+ renderStats();check.update(data?.route);winter.fresh()
 }
 function empty(title,msg,action=''){return `<div class="card empty"><h2>${title}</h2><div class="muted">${msg}</div>${action}</div>`}
 function hero(label,total,d){
@@ -895,16 +1162,16 @@ function init(){if(parent===window){
  $('readout').innerHTML='<div class="minor">MERRY CHRISTMAS</div><div class="major">圣诞快乐</div><div class="cost">给你留了第一场雪</div>';
  $('auto').hidden=true;$('stamp').textContent='独立试玩 · 不读取对话或用量';$('refresh').remove();
  $('saying').textContent='要不要摸摸头？';document.querySelector('header').style.marginBottom='40px';winter.fresh();return
-}clearTimeout(initialTimer);initId=++lastId;send({id:initId,method:'ui/initialize',params:{protocolVersion:'2026-01-26',appInfo:{name:'mint-usage',version:'1.2.1'},appCapabilities:{availableDisplayModes:['inline','fullscreen']}}});initialTimer=setTimeout(()=>{if(!connected)$('notice').textContent='未连接到聊天，请从侧面板重新打开。'},7000)}
+}clearTimeout(initialTimer);initId=++lastId;send({id:initId,method:'ui/initialize',params:{protocolVersion:'2026-01-26',appInfo:{name:'mint-usage',version:'1.3.0'},appCapabilities:{availableDisplayModes:['inline','fullscreen']}}});initialTimer=setTimeout(()=>{if(!connected)$('notice').textContent='未连接到聊天，请从侧面板重新打开。'},7000)}
 window.addEventListener('message',e=>{const m=e.data;if(e.source!==parent||parent===window||m?.jsonrpc!=='2.0'||dead)return;
- if(m.method==='ui/resource-teardown'){send({id:m.id,result:{}});dead=true;returnHooks.cancel();touchAudio.dispose();winter.dispose();clearInterval(poller);clearInterval(clock);clearTimeout(initialTimer);finish();return}
+ if(m.method==='ui/resource-teardown'){send({id:m.id,result:{}});dead=true;returnHooks.cancel();touchAudio.dispose();winter.dispose();check.dispose();clearInterval(poller);clearInterval(clock);clearTimeout(initialTimer);finish();return}
  if(m.method==='ui/notifications/host-context-changed'){theme(m.params);return}
- if(m.method==='ui/notifications/tool-result'){if(m.params?._meta?.pats)return;receive(m.params);return}
- if(winter.response(m))return;
+ if(m.method==='ui/notifications/tool-result'){if(m.params?._meta?.pats||m.params?._meta?.fingerprint)return;receive(m.params);return}
+ if(check.response(m)||winter.response(m))return;
  if(!m.method&&m.id===initId&&!connected){if(!m.result){$('notice').textContent='客户端未能初始化面板。';return}connected=true;clearTimeout(initialTimer);theme(m.result.hostContext);send({method:'ui/notifications/initialized',params:{}});winter.sync();setTimeout(()=>{if(!data)refresh()},700);return}
  if(!m.method&&busy&&m.id===refreshId){finish();if(m.error||m.result?.isError){$('notice').textContent='刷新失败，请稍后重试。';return}receive(m.result)}
 });
 nav.forEach((n,i)=>n.onclick=()=>{if(i!==3)ctxAllowed=false;tab=i;draw()});$('refresh').onclick=refresh;
 $('auto').onclick=()=>{auto=!auto;$('auto').textContent=auto?'每 30 秒刷新':'自动刷新已暂停'};
-const poll=()=>{if(connected&&auto&&!document.hidden&&companion.querySelector('.pat').dataset.mood==='idle'&&document.activeElement?.tagName!=='INPUT')refresh()};const poller=setInterval(poll,30000),clock=setInterval(tick,1000);document.addEventListener('visibilitychange',poll);init();
+const poll=()=>{if(connected&&auto&&!document.hidden&&companion.querySelector('.pat').dataset.mood==='idle'&&!['INPUT','TEXTAREA'].includes(document.activeElement?.tagName))refresh()};const poller=setInterval(poll,30000),clock=setInterval(tick,1000);document.addEventListener('visibilitychange',poll);init();
 </script></body></html>

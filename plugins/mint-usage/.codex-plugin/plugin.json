@@ -1,12 +1,12 @@
 {
   "name": "mint-usage",
-  "version": "1.2.1",
-  "description": "在聊天旁查看本次对话用量、今日汇总和 CC Switch 费用估算。",
+  "version": "1.3.0",
+  "description": "在聊天旁查看用量和模型记录，可选 Dubias 数字指纹抽测。",
   "mcpServers": "./.mcp.json",
   "interface": {
     "displayName": "薄荷用量",
-    "shortDescription": "圣诞版 · 摸摸龙娘，在用量卡上滚雪球、堆雪人",
-    "longDescription": "查看本次对话、今日 Token 和 CC Switch 费用估算。用量只读，摸头计数单独保存在本机。",
+    "shortDescription": "对话用量、模型指纹和圣诞龙娘",
+    "longDescription": "核对当前对话的模型名称、用量和费用。可在本机比对整数样本，或确认后用 Codex CLI 抽测三组数字，可能计费。",
     "developerName": "本地工具",
     "category": "Productivity",
     "capabilities": [
